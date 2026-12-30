@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        kind: [custom06, custom17, design, vox, kokoro]
+        kind: [vox, kokoro]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v6
@@ -21,7 +21,7 @@ jobs:
       - name: Install
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq sox libsndfile1 espeak-ng
-          pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip install -q torch==2.8.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cpu
           case ${{ matrix.kind }} in
             vox) pip install -q voxcpm soundfile;;
             kokoro) pip install -q 'kokoro>=0.8.1' 'misaki[zh]>=0.8.1' soundfile librosa huggingface_hub;;
